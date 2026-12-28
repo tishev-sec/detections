@@ -1,0 +1,33 @@
+title: Child Process Spawned By HaloPSA HTML Renderer Wkhtmltoimage
+id: 7eabfb04-db9c-40cd-8560-12b26748b4a5
+status: experimental
+description: |
+    Detects a child process of wkhtmltoimage.exe, the HTML-to-image converter bundled with HaloPSA.
+    The public Halo2Shell exploit injects a payload into an email template preview, which makes the renderer launch cmd.exe and a staged PowerShell script.
+references:
+    - https://www.huntress.com/blog/halo2shell-halopsa
+    - https://fieldeffect.com/blog/halo2shell-could-compromise-windows-servers
+    - https://tishev-sec.github.io/detections/detections/DET-003-child-process-spawned-halopsa-html-renderer/
+author: Aleksandar Tishev (@tishev)
+date: 2026-12-28
+tags:
+    - attack.initial-access
+    - attack.execution
+    - attack.t1190
+    - attack.t1059.001
+    - attack.t1059.003
+logsource:
+    category: process_creation
+    product: windows
+detection:
+    selection:
+        ParentImage|endswith: '\wkhtmltoimage.exe'
+    filter_main_console_and_crash:
+        Image:
+            - 'C:\Windows\System32\conhost.exe'
+            - 'C:\Windows\System32\WerFault.exe'
+            - 'C:\Windows\SysWOW64\WerFault.exe'
+    condition: selection and not 1 of filter_main_*
+falsepositives:
+    - Other applications that bundle the converter and start a helper process from it
+level: high
