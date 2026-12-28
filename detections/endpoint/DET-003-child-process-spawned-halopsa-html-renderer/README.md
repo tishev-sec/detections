@@ -6,7 +6,7 @@ data_source: DeviceProcessEvents
 attack: [T1059.001, T1059.003, T1190]
 status: experimental
 date: 2026-12-28
-linkedin:
+linkedin: https://lnkd.in/p/dbVqE3dv
 ---
 
 # DET-003 · Child process spawned by HaloPSA HTML renderer wkhtmltoimage
