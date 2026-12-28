@@ -1,0 +1,13 @@
+// =====================================================================
+// Detection: Child process spawned by HaloPSA HTML renderer wkhtmltoimage
+// Author: Aleksandar Tishev (@tishev) | ID: DET-003 | Date: 2026-12-28 | Status: experimental
+// Table: DeviceProcessEvents (Microsoft Defender XDR)
+// ATT&CK: T1059.001 PowerShell, T1059.003 Windows Command Shell, T1190 Exploit Public-Facing Application
+//
+// Why: Don't hunt HaloPSA exploitation by its user agent. Hunt what
+// the HTML renderer spawns instead.
+// Generated from rule.yml with pySigma (Microsoft XDR pipeline).
+// =====================================================================
+
+DeviceProcessEvents
+| where InitiatingProcessFolderPath endswith "\\wkhtmltoimage.exe" and (not((FolderPath in~ ("C:\\Windows\\System32\\conhost.exe", "C:\\Windows\\System32\\WerFault.exe", "C:\\Windows\\SysWOW64\\WerFault.exe"))))
